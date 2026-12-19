@@ -61,8 +61,9 @@ ICON_MIC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="
 def page(slug, title, desc, body, dark_header=True, og_image=None):
     url = SITE_URL + "/" + ("" if slug == "index.html" else slug)
     og_image = og_image or IMG["home"]
+    cur = ' aria-current="page"'
     nav = "".join(
-        f'<a href="{h}"{" aria-current=\"page\"" if h == slug else ""}>{t}</a>' for h, t in NAV
+        f'<a href="{h}"{cur if h == slug else ""}>{t}</a>' for h, t in NAV
     )
     header_cls = "site-header on-dark" if dark_header else "site-header solid"
     return f"""<!DOCTYPE html>
