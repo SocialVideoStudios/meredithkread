@@ -146,12 +146,12 @@ INDEX = f"""
     <p class="hero-body">Meredith K. Read speaks to women’s conferences, retreats and church groups, bringing Scripture to everyday life through honest stories and practical insight.</p>
     <div class="actions"><a class="btn" href="contact.html">Book Meredith to speak</a><a class="btn btn-quiet" href="about.html">Read her story</a></div>
   </div>
-  <div class="arch hero-arch"><img src="{IMG['home']}" alt="Meredith K. Read smiling" width="1920" height="1080" fetchpriority="high"></div>
+  <div class="arch hero-arch" data-drift><img src="{IMG['home']}" alt="Meredith K. Read smiling" width="1920" height="1080" fetchpriority="high"></div>
 </section>
 
 <section class="band">
   <div class="measure">
-    <p class="statement">Her love for God’s Word shows in every message. Women leave encouraged, inspired, and wanting to grow closer to Christ.</p>
+    <p class="statement" data-reveal>Her love for God’s Word shows in every message. Women leave encouraged, inspired, and wanting to grow closer to Christ.</p>
   </div>
 </section>
 
@@ -178,7 +178,7 @@ INDEX = f"""
       </dl>
       <div class="actions"><a class="btn" href="{REGISTER_URL}">Register for Dwell</a><a class="btn btn-quiet" href="dwell-gathering.html">See the full day</a></div>
     </div>
-    <img class="dwell-img" src="{IMG['dwell']}" alt="Women gathered at tables during Dwell Gathering" loading="lazy">
+    <div class="frame dwell-img" data-parallax><img src="{IMG['dwell']}" alt="Women gathered at tables during Dwell Gathering" loading="lazy"></div>
   </div>
 </section>
 
@@ -194,11 +194,11 @@ ABOUT = f"""
     <h1>Hi, I’m Meredith.</h1>
     <p class="hero-sub">Wife, mom of four, and a woman who wants to hold fast to Jesus.</p>
   </div>
-  <div class="arch"><img src="{IMG['family']}" alt="Meredith with her husband and four children" width="750" height="764"></div>
+  <div class="arch" data-drift><img src="{IMG['family']}" alt="Meredith with her husband and four children" width="750" height="764"></div>
 </section>
 <section class="band">
   <div class="measure">
-    <p class="statement">“Love the LORD your God, listen to His voice, and hold fast to Him. For the LORD is your life.”</p>
+    <p class="statement" data-reveal>“Love the LORD your God, listen to His voice, and hold fast to Him. For the LORD is your life.”</p>
     <p class="cite">Deuteronomy 30:20, Meredith’s life verse</p>
   </div>
 </section>
@@ -226,7 +226,7 @@ DWELL = f"""
   <h1>Dwell Gathering 2027</h1>
   <p class="hero-sub">United: with Christ, in Christ, around Christ and for Christ.</p>
 </section>
-<img class="wide-img" src="{IMG['dwell']}" alt="Women gathered at tables during Dwell Gathering" width="1920" height="800">
+<div class="frame wide-img" data-parallax><img src="{IMG['dwell']}" alt="Women gathered at tables during Dwell Gathering" width="1920" height="800"></div>
 <section class="block split">
   <div>
     <h2>The day</h2>

@@ -162,3 +162,18 @@ p+p{margin-top:.9em}
   .dev-list time{grid-column:2}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* immersive touches (motion only when allowed) */
+.frame{overflow:hidden;border-radius:6px}
+.frame img{width:100%;height:100%;object-fit:cover}
+.dwell-img.frame{aspect-ratio:4/3}
+.wide-img.frame{border-radius:0;height:min(520px,42vw)}
+.statement .w{transition:opacity .25s linear}
+@media (prefers-reduced-motion:no-preference){
+  .js [data-drift] img{height:116%;will-change:transform;transform:translate3d(0,var(--drift,0px),0) scale(var(--settle,1));transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+  .js [data-drift].ready img{transition:none}
+  .js [data-parallax] img{height:124%;will-change:transform;transform:translate3d(0,var(--par,0px),0)}
+  .js .hero-text{animation:rise 1s .15s cubic-bezier(.2,.7,.2,1) both}
+  .js [data-reveal] .w{opacity:var(--o,.22)}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
