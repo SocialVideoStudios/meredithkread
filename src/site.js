@@ -56,6 +56,29 @@
     });
   }
 
+  // Booking pop-up: every "Book Meredith" link opens the form in place
+  var book = document.getElementById('book');
+  if (book && typeof book.showModal === 'function') {
+    var opener = null;
+    document.querySelectorAll('[data-book]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        opener = a;
+        if (nav && nav.classList.contains('open')) btn.click();
+        book.showModal();
+        document.body.classList.add('book-open');
+        var first = book.querySelector('input[name=name]');
+        if (first) first.focus();
+      });
+    });
+    book.querySelector('.book-close').addEventListener('click', function () { book.close(); });
+    book.addEventListener('click', function (e) { if (e.target === book) book.close(); }); // backdrop
+    book.addEventListener('close', function () {
+      document.body.classList.remove('book-open');
+      if (opener) opener.focus();
+    });
+  }
+
   // Testimonials: one at a time, moved by the visitor
   var t = document.querySelector('.testimonials');
   if (t) {

@@ -68,6 +68,20 @@ V = asset_version()
 e = html.escape
 
 
+def booking_form(p):
+    """Booking form; p prefixes ids so the pop-up and the Contact page can share it."""
+    return f'''<form class="form" data-mkr-form data-subject="Speaking request">
+    <div class="field"><label for="{p}-name">Your name</label><input id="{p}-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="{p}-email">Email</label><input id="{p}-email" type="email" name="email" autocomplete="email" required></div>
+    <div class="field"><label for="{p}-org">Church or organization</label><input id="{p}-org" name="organization"></div>
+    <div class="field"><label for="{p}-event">Event and date</label><input id="{p}-event" name="event" placeholder="Spring retreat, April 2027"></div>
+    <div class="field wide"><label for="{p}-msg">Anything else Meredith should know</label><textarea id="{p}-msg" name="message" rows="3"></textarea></div>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn" type="submit">Send request</button>
+    <p class="small sent" hidden>Your email app should open with the request ready to send.</p>
+  </form>'''
+
+
 def page(slug, title, desc, body, og_image):
     url = SITE_URL + "/" + ("" if slug == "index.html" else slug)
     cur = ' aria-current="page"'
@@ -99,7 +113,7 @@ def page(slug, title, desc, body, og_image):
 <p class="welcome" aria-live="polite"></p>
 <header class="site-header">
   <a class="logo" href="index.html"><img src="{IMG['logo']}" alt="Meredith K. Read home" width="104" height="40"></a>
-  <nav class="nav" id="nav" aria-label="Main">{nav}<a class="nav-book" href="contact.html">Book Meredith</a></nav>
+  <nav class="nav" id="nav" aria-label="Main">{nav}<a class="nav-book" href="contact.html" data-book>Book Meredith</a></nav>
   <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
 </header>
 <main id="main">
@@ -113,6 +127,12 @@ def page(slug, title, desc, body, og_image):
   </div>
   <p class="foot-base">© 2026 Meredith K. Read</p>
 </footer>
+<dialog class="book" id="book" aria-labelledby="book-title">
+  <button class="book-close" type="button" aria-label="Close">Close</button>
+  <h2 id="book-title">Book Meredith</h2>
+  <p class="book-intro">Tell Meredith about your women’s event and she’ll be in touch.</p>
+  {booking_form("b")}
+</dialog>
 <script src="site.js?v={V}"></script>
 <script src="https://thewebsitecompany.com/t/{SITE_ID}"></script>
 </body>
@@ -144,7 +164,7 @@ INDEX = f"""
     <h1>Jesus stole my heart.</h1>
     <p class="hero-sub">Now I’d love to share that passion with you.</p>
     <p class="hero-body">Meredith K. Read speaks to women’s conferences, retreats and church groups, bringing Scripture to everyday life through honest stories and practical insight.</p>
-    <div class="actions"><a class="btn" href="contact.html">Book Meredith to speak</a><a class="btn btn-quiet" href="about.html">Read her story</a></div>
+    <div class="actions"><a class="btn" href="contact.html" data-book>Book Meredith to speak</a><a class="btn btn-quiet" href="about.html">Read her story</a></div>
   </div>
   <div class="arch hero-arch" data-drift><img src="{IMG['home']}" alt="Meredith K. Read smiling" width="1920" height="1080" fetchpriority="high"></div>
 </section>
@@ -161,7 +181,7 @@ INDEX = f"""
     <p>Meredith shapes each message for the women in the room, with a biblical focus on who we are in Christ, honesty about her own weaknesses, and a good sense of humor.</p>
     <p>She speaks at</p>
     <ul class="plain-list"><li>women’s conferences</li><li>retreats</li><li>ladies’ nights</li><li>women’s groups and Bible studies</li></ul>
-    <a class="btn" href="contact.html">Ask about your date</a>
+    <a class="btn" href="contact.html" data-book>Ask about your date</a>
   </div>
   {testimonials()}
 </section>
@@ -206,7 +226,7 @@ ABOUT = f"""
   <p>This verse captures the heart of my desire—to let my love for God be evident in every part of my life. Whether I’m parenting one of my kids, preparing a meal for my family, speaking to a crowd, or sitting quietly with the Lord in the early morning, my goal is the same: to hold fast to Him, because He is my life.</p>
   <p>I am the founder of Meredith K. Read Ministries, created to encourage and inspire women in their walk with Jesus, as well as a co-founder of Hope Ridge, a local ministry that provides a place for guests to get away and spend time with the Lord. I also serve as the Director of Women and Family Ministries at Faith Community Church.</p>
   <p>When I’m not serving or speaking, you can usually find me spending time with my family, hiking in the woods, or catching up with a friend over a good cup of coffee. My greatest joy and most important calling is being a wife and mom to our four amazing kids.</p>
-  <a class="btn" href="contact.html">Invite Meredith to speak</a>
+  <a class="btn" href="contact.html" data-book>Invite Meredith to speak</a>
 </section>
 """
 
@@ -258,16 +278,7 @@ CONTACT = f"""
   <p class="hero-sub">Tell her about your women’s event and she’ll be in touch.</p>
 </section>
 <section class="block split">
-  <form class="form" data-mkr-form data-subject="Speaking request">
-    <label>Your name<input name="name" autocomplete="name" required></label>
-    <label>Email<input type="email" name="email" autocomplete="email" required></label>
-    <label>Church or organization<input name="organization"></label>
-    <label>Event and date<input name="event" placeholder="Spring retreat, April 2027"></label>
-    <label>Anything else Meredith should know<textarea name="message" rows="5"></textarea></label>
-    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <button class="btn" type="submit">Send request</button>
-    <p class="small sent" hidden>Your email app should open with the request ready to send.</p>
-  </form>
+  {booking_form("c")}
   <div class="contact-side">
     <h2>Other ways to reach her</h2>
     <p><a class="link" href="mailto:{EMAIL}">{EMAIL}</a></p>

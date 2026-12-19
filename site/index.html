@@ -18,14 +18,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=0a8a9f24">
+<link rel="stylesheet" href="styles.css?v=02bbee44">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <p class="welcome" aria-live="polite"></p>
 <header class="site-header">
   <a class="logo" href="index.html"><img src="https://meredithkread.com/wp-content/uploads/2025/11/mkr-logo-s.png" alt="Meredith K. Read home" width="104" height="40"></a>
-  <nav class="nav" id="nav" aria-label="Main"><a href="about.html">About</a><a href="devotions.html">Devotions</a><a href="dwell-gathering.html">Dwell Gathering</a><a href="contact.html">Contact</a><a class="nav-book" href="contact.html">Book Meredith</a></nav>
+  <nav class="nav" id="nav" aria-label="Main"><a href="about.html">About</a><a href="devotions.html">Devotions</a><a href="dwell-gathering.html">Dwell Gathering</a><a href="contact.html">Contact</a><a class="nav-book" href="contact.html" data-book>Book Meredith</a></nav>
   <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
 </header>
 <main id="main">
@@ -35,7 +35,7 @@
     <h1>Jesus stole my heart.</h1>
     <p class="hero-sub">Now I’d love to share that passion with you.</p>
     <p class="hero-body">Meredith K. Read speaks to women’s conferences, retreats and church groups, bringing Scripture to everyday life through honest stories and practical insight.</p>
-    <div class="actions"><a class="btn" href="contact.html">Book Meredith to speak</a><a class="btn btn-quiet" href="about.html">Read her story</a></div>
+    <div class="actions"><a class="btn" href="contact.html" data-book>Book Meredith to speak</a><a class="btn btn-quiet" href="about.html">Read her story</a></div>
   </div>
   <div class="arch hero-arch" data-drift><img src="https://meredithkread.com/wp-content/uploads/2025/11/meredith-k-read-home.jpg" alt="Meredith K. Read smiling" width="1920" height="1080" fetchpriority="high"></div>
 </section>
@@ -52,7 +52,7 @@
     <p>Meredith shapes each message for the women in the room, with a biblical focus on who we are in Christ, honesty about her own weaknesses, and a good sense of humor.</p>
     <p>She speaks at</p>
     <ul class="plain-list"><li>women’s conferences</li><li>retreats</li><li>ladies’ nights</li><li>women’s groups and Bible studies</li></ul>
-    <a class="btn" href="contact.html">Ask about your date</a>
+    <a class="btn" href="contact.html" data-book>Ask about your date</a>
   </div>
   <div class="testimonials" aria-roledescription="carousel" aria-label="What women say about Meredith">
   <figure class="t-slide" data-i="0"><blockquote>Meredith has a way of connecting Scripture to everyday life that brings me to a deeper love for Jesus and my need for Him...She gives very practical and tangible examples which I crave so much. Frequently, I will glance around the room and many women have tears running down their faces, myself included! If you have the opportunity to hear Meredith speak, I highly encourage you to do it! You will leave encouraged and more in love with Jesus than you were before!</blockquote><figcaption>Mary M.</figcaption></figure><figure class="t-slide" data-i="1" hidden><blockquote>Meredith spoke to the Women&#x27;s Group at our church on &quot;Caring for your Soul&quot;. We were strengthened and encouraged by her biblical emphasis on who we are &quot;in Christ&quot;. She loves the Lord and His Word. I have...been blessed and challenged by her...She is a wonderful communicator, connects so well with others, has a great sense of humor, and is also transparent about her weaknesses and failures.</blockquote><figcaption>Barb S.</figcaption></figure><figure class="t-slide" data-i="2" hidden><blockquote>Meredith&#x27;s deep love for Jesus and His Word shine brightly as she shares stories from the Bible intermingled with her experiences as a wife, mom, and friend. Meredith is truly a gifted speaker. Listeners walk away knowing who they are in Christ and renewed to passionately walk daily with Jesus.</blockquote><figcaption>Cathy B.</figcaption></figure><figure class="t-slide" data-i="3" hidden><blockquote>Meredith came to a ladies night at our church to bring words of encouragement to a diverse age group of women. She did a wonderful job of engaging everyone, encouraging everyone, and most importantly letting the Holy Spirit speak through her to the heart of each lady who attended. I think everyone left that evening with a renewed spirit and energy!</blockquote><figcaption>Joy S.</figcaption></figure><figure class="t-slide" data-i="4" hidden><blockquote>Meredith has an unapologetic fervor for the Lord. She makes me want to know the Lord like her and cultivate that same kind of outlook on His goodness and grace in my life. Her love for the Lord is contagious and He is using that in ways we will never know earthside. Thank you, Meredith, for being obedient to His call.</blockquote><figcaption>Dwell participant</figcaption></figure>
@@ -90,7 +90,22 @@
   </div>
   <p class="foot-base">© 2026 Meredith K. Read</p>
 </footer>
-<script src="site.js?v=0a8a9f24"></script>
+<dialog class="book" id="book" aria-labelledby="book-title">
+  <button class="book-close" type="button" aria-label="Close">Close</button>
+  <h2 id="book-title">Book Meredith</h2>
+  <p class="book-intro">Tell Meredith about your women’s event and she’ll be in touch.</p>
+  <form class="form" data-mkr-form data-subject="Speaking request">
+    <div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="b-email">Email</label><input id="b-email" type="email" name="email" autocomplete="email" required></div>
+    <div class="field"><label for="b-org">Church or organization</label><input id="b-org" name="organization"></div>
+    <div class="field"><label for="b-event">Event and date</label><input id="b-event" name="event" placeholder="Spring retreat, April 2027"></div>
+    <div class="field wide"><label for="b-msg">Anything else Meredith should know</label><textarea id="b-msg" name="message" rows="3"></textarea></div>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn" type="submit">Send request</button>
+    <p class="small sent" hidden>Your email app should open with the request ready to send.</p>
+  </form>
+</dialog>
+<script src="site.js?v=02bbee44"></script>
 <script src="https://thewebsitecompany.com/t/f9a0e3d190f3c7d8ccfc80a00895c9e9"></script>
 </body>
 </html>

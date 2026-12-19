@@ -120,7 +120,8 @@ p+p{margin-top:.9em}
 
 /* form */
 .form{display:grid;gap:18px}
-.form label{display:grid;gap:6px;font-weight:500;color:var(--ink);font-size:.95rem}
+.field{display:grid;gap:6px}
+.form label{font-weight:500;color:var(--ink);font-size:.95rem}
 .form input,.form textarea{font:inherit;font-weight:400;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.75em .9em}
 .form input:focus,.form textarea:focus{outline:none;border-color:var(--sage-deep);box-shadow:0 0 0 3px rgba(78,114,110,.18)}
 .form .btn{justify-self:start}
@@ -177,3 +178,21 @@ p+p{margin-top:.9em}
   .js [data-reveal] .w{opacity:var(--o,.22)}
 }
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* booking pop-up */
+.book{border:0;border-radius:10px;padding:clamp(28px,4vw,44px);width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);margin:auto;background:var(--paper);color:var(--text);box-shadow:0 24px 80px rgba(38,53,51,.28)}
+.book::backdrop{background:rgba(38,53,51,.55);backdrop-filter:blur(3px)}
+.book h2{margin-bottom:.2em}
+.book-intro{margin-bottom:1.4rem}
+.book-close{position:absolute;top:16px;right:16px;background:none;border:1px solid var(--rule);border-radius:999px;padding:.35em .9em;font:500 .9rem var(--sans);color:var(--ink);cursor:pointer}
+.book-close:hover{border-color:var(--ink)}
+body.book-open{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .book[open]{animation:book-in .35s cubic-bezier(.2,.7,.2,1)}
+  .book[open]::backdrop{animation:fade .35s ease}
+}
+@keyframes book-in{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.book .form{grid-template-columns:1fr 1fr;gap:16px}
+.book .form .wide,.book .form .btn,.book .form .sent{grid-column:1/-1}
+@media (max-width:560px){.book .form{grid-template-columns:1fr}}
