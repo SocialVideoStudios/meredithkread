@@ -1,41 +1,56 @@
-(function(){
+(function () {
   // Mobile menu
-  var menu=document.getElementById('menu');
-  document.querySelectorAll('[data-menu-open]').forEach(function(b){b.addEventListener('click',function(){menu.classList.add('open');menu.querySelector('.close').focus();});});
-  document.querySelectorAll('[data-menu-close]').forEach(function(b){b.addEventListener('click',function(){menu.classList.remove('open');});});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')menu.classList.remove('open');});
-
-  // Dismissable announcement bar
-  var bar=document.querySelector('.bar');
-  try{if(bar&&sessionStorage.getItem('mkr-bar')==='x')bar.remove();}catch(e){}
-  var bx=document.querySelector('.bar button');
-  if(bx)bx.addEventListener('click',function(){bar.remove();try{sessionStorage.setItem('mkr-bar','x');}catch(e){}});
-
-  // The Website Company identity: welcome returning visitors
-  function onTWC(fn){
-    if(window.TWC&&TWC.onReady){TWC.onReady(fn);}
-    else{window.addEventListener('twc:ready',function(){fn();});}
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Close' : 'Menu';
+    });
   }
-  onTWC(function(){
-    var w=document.querySelector('.welcome');
-    if(!w||!window.TWC||!TWC.isReturning)return;
-    var name=TWC.identity&&TWC.identity.name?(', '+String(TWC.identity.name).split(' ')[0]):'';
-    w.textContent='Welcome back'+name+'! '+(TWC.hasVisited&&!TWC.hasVisited('/dwell-gathering.html')?'Have you seen Dwell Gathering 2027 yet?':'So glad you are here again.');
+
+  // Testimonials: one at a time, moved by the visitor
+  var t = document.querySelector('.testimonials');
+  if (t) {
+    var slides = t.querySelectorAll('.t-slide'), count = t.querySelector('.t-count'), i = 0;
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.hidden = k !== i; });
+      count.textContent = (i + 1) + ' of ' + slides.length;
+    }
+    t.querySelector('.t-prev').addEventListener('click', function () { show(i - 1); });
+    t.querySelector('.t-next').addEventListener('click', function () { show(i + 1); });
+  }
+
+  // The Website Company identity: greet returning visitors
+  function onTWC(fn) {
+    if (window.TWC && TWC.onReady) TWC.onReady(fn);
+    else window.addEventListener('twc:ready', function () { fn(); });
+  }
+  onTWC(function () {
+    var w = document.querySelector('.welcome');
+    if (!w || !window.TWC || !TWC.isReturning) return;
+    var first = TWC.identity && TWC.identity.name ? String(TWC.identity.name).split(' ')[0] : '';
+    var seenDwell = TWC.hasVisited && TWC.hasVisited('/dwell-gathering.html');
+    w.textContent = 'Welcome back' + (first ? ', ' + first : '') + '. ' +
+      (seenDwell ? 'Dwell Gathering is Saturday, March 6.' : 'Have you seen Dwell Gathering 2027?');
     w.classList.add('show');
   });
 
-  // Forms: identify the visitor, then hand off to email
-  document.querySelectorAll('form[data-mkr-form]').forEach(function(f){
-    f.addEventListener('submit',function(e){
+  // Contact form: remember who wrote, then open their email app
+  document.querySelectorAll('form[data-mkr-form]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
       e.preventDefault();
-      if(f.querySelector('.hp input')&&f.querySelector('.hp input').value)return;
-      var d=new FormData(f), email=(d.get('email')||'').trim(), name=(d.get('name')||'').trim();
-      try{if(window.TWC&&TWC.identify&&email)TWC.identify(email,name);}catch(err){}
-      var subj=f.getAttribute('data-subject')||'Website message';
-      var lines=[];
-      d.forEach(function(v,k){if(k!=='website'&&v)lines.push(k.charAt(0).toUpperCase()+k.slice(1)+': '+v);});
-      window.location.href='mailto:meredith.k.read@gmail.com?subject='+encodeURIComponent(subj+(name?' from '+name:''))+'&body='+encodeURIComponent(lines.join('\n'));
-      var ok=f.querySelector('.sent'); if(ok){ok.hidden=false;}
+      var trap = f.querySelector('.hp input');
+      if (trap && trap.value) return;
+      var d = new FormData(f), email = (d.get('email') || '').trim(), name = (d.get('name') || '').trim();
+      try { if (window.TWC && TWC.identify && email) TWC.identify(email, name); } catch (err) {}
+      var labels = { name: 'Name', email: 'Email', organization: 'Church or organization', event: 'Event and date', message: 'Message' };
+      var lines = [];
+      d.forEach(function (v, k) { if (labels[k] && v) lines.push(labels[k] + ': ' + v); });
+      var subj = (f.getAttribute('data-subject') || 'Website message') + (name ? ' from ' + name : '');
+      window.location.href = 'mailto:meredith.k.read@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines.join('\n'));
+      var ok = f.querySelector('.sent'); if (ok) ok.hidden = false;
     });
   });
 })();
